@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run - The Great Thanksgiving Escape</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #241a12; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #stage { width: min(100vw, 1280px); }
+  canvas { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.5); background: #ffe9bd; }
+  p.help { color: #d8c9ae; font-family: Georgia, serif; text-align: center; font-size: 15px; margin: 10px 4px; }
+  html.shot body { display: block; min-height: 0; }
+  html.shot #stage { width: 960px; }
+  html.shot p.help { display: none; }
+  html.shot canvas { border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="960" height="540"></canvas>
+  <p class="help">Space / &uarr; jump &middot; &darr; duck &middot; grab corn to keep ahead &middot; R restarts after the run</p>
+</div>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
